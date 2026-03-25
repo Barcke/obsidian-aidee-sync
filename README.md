@@ -13,6 +13,22 @@ Sync **Aidee** (Ideamake) voice recordings and AI summaries into your vault as M
 
 This plugin is **not** affiliated with Obsidian or Ideamake; you need your own Aidee account and network access to their servers.
 
+## Data flow (sync plugin disclosure)
+
+**No undisclosed uploads.** This plugin does **not** send your Obsidian vault, arbitrary notes, or attachments to the plugin author or to any host other than **Ideamake’s Aidee backend** that you already use in the Aidee app. All outbound traffic is **HTTPS** to `imapi.ideamake.cn` for authentication and Aidee APIs (see `src/api.ts` for paths).
+
+| Direction | What is sent or received | Destination / storage | Triggered by |
+|-----------|--------------------------|------------------------|--------------|
+| **Out → Ideamake (auth)** | Phone number (request parameter) | `…/authentication-server` — send SMS | You click **Send verification code** |
+| **Out → Ideamake (auth)** | Phone number + SMS code (JSON) | `…/authentication-server` — login | You click **Log in** |
+| **Out → Ideamake (Aidee)** | Session token in header (`im-token`), plus API parameters (e.g. group codes, recording codes, pagination) | `…/aidee-server` — folders, recordings, summaries, transcripts | **Only after a successful login**: **Sync now**, ribbon sync, or **automatic interval** sync |
+| **In ← Ideamake** | JSON: folder list, recording list, summaries, transcript segments, etc. | Returned to the plugin in memory | Same sync/login flow as above |
+| **Written locally** | Markdown files and YAML front matter under your **target folder** | **Your vault only** (normal Obsidian files) | After each successful fetch |
+
+**Stored on disk (this vault):** Obsidian plugin data for *Aidee Sync* (e.g. phone, API token, `lastSyncTime`, sync options). The verification code is used only transiently during login and is **not** persisted by the plugin.
+
+**Your consent:** Using **Send verification code**, **Log in**, or **Sync** (manual or scheduled) is **your explicit choice** to contact Ideamake and download Aidee data into this vault. If you do not agree, do not log in or disable/remove the plugin. Ideamake’s own privacy terms apply to data they hold and process.
+
 ## Requirements
 
 | Item | Detail |
@@ -111,10 +127,10 @@ Default root: `Aidee` (configurable).
 - **Sync failures:** Try turning off **Enrich summaries** or **Sync transcript segments** to reduce API surface. Check Obsidian **Developer Tools → Console** for `[AideeSync]` logs.
 - **401 / login:** Re-authenticate in plugin settings.
 
-## Privacy & data
+## Privacy & data (summary)
 
-- Phone number, verification code (only in memory during login), and API **token** are stored in **this vault’s** plugin data (`data.json` under the plugin folder), not sent to third parties except Ideamake’s own APIs.
-- Review `src/api.ts` for exact hostnames and paths.
+- See **[Data flow (sync plugin disclosure)](#data-flow-sync-plugin-disclosure)** above for the full picture.
+- Credentials and token live in **this vault’s** plugin data only; vault Markdown from sync stays in **your vault** unless you sync/copy it elsewhere yourself.
 
 ## Development
 
