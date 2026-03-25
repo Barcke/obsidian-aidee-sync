@@ -1,0 +1,15 @@
+{
+  "name": "aidee-sync",
+  "version": "1.0.0",
+  "description": "将 Aidee 录音笔记自动同步到 Obsidian，按文件夹分类写入。",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "npx tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "obsidian": "latest",
+    "typescript": "~5.0.0",
+    "esbuild": "^0.19.0"
+  }
+}

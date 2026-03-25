@@ -1,0 +1,10 @@
+{
+  "id": "aidee-sync",
+  "name": "Aidee Sync",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "将 Aidee 录音笔记自动同步到 Obsidian，按文件夹分类写入。",
+  "author": "Barcke",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}
