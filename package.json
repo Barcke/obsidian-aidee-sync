@@ -4,7 +4,7 @@
   "description": "将 Aidee 录音笔记自动同步到 Obsidian，按文件夹分类写入。",
   "scripts": {
     "dev": "node esbuild.config.mjs",
-    "build": "npx tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+    "build": "node ./node_modules/typescript/lib/tsc.js --noEmit --skipLibCheck && node esbuild.config.mjs production"
   },
   "devDependencies": {
     "@types/node": "^20.10.0",
